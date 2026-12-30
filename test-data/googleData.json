@@ -1,0 +1,14 @@
+
+{
+    "searchTests": [
+        {
+            "searchText": "Playwright automation"
+        },
+        {
+            "searchText": "TypeScript tutorial"
+        },
+        {
+            "searchText": "Selenium automation"
+        }
+    ]
+}

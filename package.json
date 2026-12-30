@@ -1,4 +1,3 @@
-
 {
   "scripts": {
     "test": "playwright test",
@@ -10,11 +9,19 @@
     "test:report": "playwright show-report",
     "test:qa": "cross-env ENV=qa playwright test",
     "test:staging": "cross-env ENV=staging playwright test",
-    "test:production": "cross-env ENV=production playwright test"
+    "test:production": "cross-env ENV=production playwright test",
+    "smoke:qa": "cross-env ENV=qa playwright test --grep @smoke",
+    "regression:qa": "cross-env ENV=qa playwright test --grep @regression",
+    "smoke:staging": "cross-env ENV=staging playwright test --grep @smoke",
+    "regression:staging": "cross-env ENV=staging playwright test --grep @regression",
+    "smoke:production": "cross-env ENV=production playwright test --grep @smoke",
+    "regression:production": "cross-env ENV=production playwright test --grep @regression"
   },
   "devDependencies": {
     "@playwright/test": "^1.66.1",
-    "cross-env": "^10.1.0"
+    "@types/node": "^26.6.12",
+    "cross-env": "^10.1.0",
+    "typescript": "^5.9.3"
   },
   "dependencies": {
     "dotenv": "^18.0.10"

@@ -9,7 +9,6 @@ type MyFixtures = {
 export const test = base.extend<MyFixtures>({
     googlePage: async ({ page }, use) => {
         const googlePage = new GooglePage(page);
-
         await use(googlePage);
     },
 });

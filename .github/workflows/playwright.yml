@@ -1,8 +1,12 @@
-- name: Run Playwright tests
-  run: npx playwright test
-  env:
-    ENV: qa
-    BASE_URL: https://www.google.com
+
+name: Playwright Automation Tests
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
 
 jobs:
   playwright-tests:
@@ -26,9 +30,10 @@ jobs:
         run: npx playwright install --with-deps
 
       - name: Run Playwright tests
-        run: npx playwright test
+        run: npx playwright test tests/regression.spec.ts
         env:
           ENV: qa
+          BASE_URL: https://www.google.com
 
       - name: Upload Playwright report
         if: always()

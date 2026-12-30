@@ -26,7 +26,7 @@ export default defineConfig({
     ],
 
     use: {
-        baseURL: process.env.BASE_URL,
+        baseURL: process.env.BASE_URL || 'https://www.google.com',
         headless: true,
         screenshot: 'only-on-failure',
         video: 'retain-on-failure',
